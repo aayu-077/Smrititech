@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-umber: #6B3E26;
+  --color-ochre: #B8864B;
+  --color-parchment: #E8DCC8;
+  --color-ivory: #F5EFE5;
+  --color-forest: #3F5145;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-display: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5EFE5;
+    color: #3F5145;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    color: #3F5145;
+  }
+
+  .font-monument {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle archival paper texture overlay */
+.archival-paper {
+  background-color: #F5EFE5;
+  background-image:
+    radial-gradient(rgba(107, 62, 38, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(232, 220, 200, 0.45) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Archival botanical & parchment corner frame accent */
+.archival-frame {
+  border: 1px solid #E8DCC8;
+  box-shadow:
+    0 12px 32px -12px rgba(63, 81, 69, 0.14),
+    0 2px 8px -1px rgba(107, 62, 38, 0.08);
+}
+
+/* Custom Range Slider styled strictly in Parchment, Ochre, Umber & Forest */
+input[type="range"].heritage-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].heritage-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #E8DCC8 0%, #B8864B 55%, #6B3E26 100%);
+  border: 1px solid rgba(63, 81, 69, 0.25);
+}
+
+input[type="range"].heritage-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #3F5145;
+  border: 3px solid #F5EFE5;
+  box-shadow: 0 2px 8px rgba(63, 81, 69, 0.4);
+  margin-top: -8px;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].heritage-slider::-webkit-slider-thumb:hover,
+input[type="range"].heritage-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.12);
+  background: #6B3E26;
+}
+
+input[type="range"].heritage-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #E8DCC8 0%, #B8864B 55%, #6B3E26 100%);
+  border: 1px solid rgba(63, 81, 69, 0.25);
+}
+
+input[type="range"].heritage-slider::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #3F5145;
+  border: 3px solid #F5EFE5;
+  box-shadow: 0 2px 8px rgba(63, 81, 69, 0.4);
+}
+
+/* Custom subtle scrollbars */
+.archival-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.archival-scroll::-webkit-scrollbar-track {
+  background: rgba(232, 220, 200, 0.45);
+}
+
+.archival-scroll::-webkit-scrollbar-thumb {
+  background: #B8864B;
+  border-radius: 9999px;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.pin-pulse {
+  animation: pulseRing 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
